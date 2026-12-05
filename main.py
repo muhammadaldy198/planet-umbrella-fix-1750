@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Planet Earth v2.0 patch note: the umbrella inversion fix."""
+"""Write the Planet Earth v2.0 patch note to /output/entry.txt."""
 
-import os
+from pathlib import Path
 
-# Changelog voice only: one fix, stated plainly, no setup.
-LINE = (
-    "Fixed an issue where umbrellas inverted in wind "
-    "and collected the rain they were hired to block."
+PATCH_NOTE = (
+    "Fixed an issue where umbrellas inverted in wind and collected "
+    "the rain they were hired to block."
 )
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
+    # Keep the output boringly predictable: one line, every run.
+    output_path = Path("/output/entry.txt")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(PATCH_NOTE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
